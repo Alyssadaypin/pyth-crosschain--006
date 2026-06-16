@@ -1,0 +1,12 @@
+[
+  {
+    "address": "contract.wormhole_crypto.near",
+    "chain": "near",
+    "type": "NearWormholeContract"
+  },
+  {
+    "address": "wormhole.wormhole.testnet",
+    "chain": "near_testnet",
+    "type": "NearWormholeContract"
+  }
+]

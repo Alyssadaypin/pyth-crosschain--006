@@ -1,0 +1,33 @@
+[package]
+name = "pyth-push-oracle"
+version = "0.1.0"
+description = "Created with Anchor"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "pyth_push_oracle"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+test-bpf = []
+pro-compatible = ["pyth-solana-receiver-sdk/pro-compatible"]
+
+[dependencies]
+anchor-lang = { workspace = true }
+pythnet-sdk = { workspace = true }
+solana-program = { workspace = true }
+byteorder = "1.4.3"
+pyth-solana-receiver-sdk = { workspace = true }
+
+[dev-dependencies]
+pyth-solana-receiver = { workspace = true }
+solana-sdk = { workspace = true }
+tokio = { workspace = true }
+program-simulator = { path = "../../program_simulator" }
+wormhole-vaas-serde = { workspace = true }
+serde_wormhole = { workspace = true }
+common-test-utils = { path = "../../common_test_utils" }

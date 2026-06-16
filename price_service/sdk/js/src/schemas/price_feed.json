@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "Identifier": {
+      "type": "string"
+    },
+    "Price": {
+      "description": "Represents a Pyth price",
+      "properties": {
+        "conf": {
+          "description": "Confidence interval around the price.",
+          "type": "string"
+        },
+        "expo": {
+          "description": "Price exponent.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "price": {
+          "description": "Price.",
+          "type": "string"
+        },
+        "publish_time": {
+          "description": "Publish Time of the price",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": ["conf", "expo", "price", "publish_time"],
+      "type": "object"
+    },
+    "PriceFeedMetadata": {
+      "description": "Represents metadata of a price feed.",
+      "properties": {
+        "attestation_time": {
+          "description": "Attestation time of the price",
+          "format": "int64",
+          "type": "integer"
+        },
+        "emitter_chain": {
+          "description": "Chain of the emitter",
+          "format": "int16",
+          "type": "integer"
+        },
+        "prev_publish_time": {
+          "description": "The time that the previous price was published",
+          "format": "int64",
+          "type": "integer"
+        },
+        "price_service_receive_time": {
+          "description": "The time that the price service received the price",
+          "format": "int64",
+          "type": "integer"
+        },
+        "sequence_number": {
+          "description": "Sequence number of the price",
+          "format": "int64",
+          "type": "integer"
+        },
+        "slot": {
+          "description": "Pythnet slot number of the price",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": ["emitter_chain"],
+      "type": "object"
+    }
+  },
+  "description": "Represents an aggregate price from Pyth publisher feeds.",
+  "properties": {
+    "ema_price": {
+      "$ref": "#/definitions/Price",
+      "description": "Exponentially-weighted moving average Price"
+    },
+    "id": {
+      "$ref": "#/definitions/Identifier",
+      "description": "Unique identifier for this price."
+    },
+    "metadata": {
+      "$ref": "#/definitions/PriceFeedMetadata",
+      "description": "Metadata of the price"
+    },
+    "price": {
+      "$ref": "#/definitions/Price",
+      "description": "Price"
+    },
+    "vaa": {
+      "$ref": "#/definitions/Identifier",
+      "description": "VAA of the price"
+    }
+  },
+  "required": ["id", "price", "ema_price"],
+  "title": "PriceFeed",
+  "type": "object"
+}

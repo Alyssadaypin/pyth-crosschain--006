@@ -1,0 +1,27 @@
+[package]
+name = "common-test-utils"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["lib"]
+name = "common_test_utils"
+
+[dependencies]
+pyth-sdk = "0.8.0"
+solana-program-test = { workspace = true }
+solana-sdk = { workspace = true }
+tokio = "1.14.1"
+bincode = { workspace = true }
+libsecp256k1 = "0.7.1"
+rand = "0.8.5"
+lazy_static = "1.4.0"
+program-simulator = { path = "../program_simulator" }
+wormhole-vaas-serde = { workspace = true }
+serde_wormhole = { workspace = true }
+pythnet-sdk = { workspace = true, features = ["test-utils"] }
+anchor-lang = { workspace = true }
+solana-program = { workspace = true }
+pyth-solana-receiver = { workspace = true }
+wormhole-core-bridge-solana = {workspace = true}
+pyth-solana-receiver-sdk = { workspace = true }

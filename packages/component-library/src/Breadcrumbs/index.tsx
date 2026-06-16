@@ -1,0 +1,63 @@
+"use client";
+
+import { CaretRight } from "@phosphor-icons/react/dist/ssr/CaretRight";
+import { House } from "@phosphor-icons/react/dist/ssr/House";
+import clsx from "clsx";
+import type { ComponentProps, ReactNode } from "react";
+import { Button } from "../Button/index.jsx";
+import { Link } from "../Link/index.jsx";
+import {
+  Breadcrumb,
+  Breadcrumbs as UnstyledBreadcrumbs,
+} from "../unstyled/Breadcrumbs/index.jsx";
+import styles from "./index.module.scss";
+
+type OwnProps = {
+  label: string;
+  items: [
+    ...{
+      href: string;
+      label: string;
+    }[],
+    { label: ReactNode },
+  ];
+};
+type Props = Omit<ComponentProps<typeof UnstyledBreadcrumbs>, keyof OwnProps> &
+  OwnProps;
+
+export const Breadcrumbs = ({ label, className, items, ...props }: Props) => (
+  <nav aria-label={label}>
+    <UnstyledBreadcrumbs
+      className={clsx(styles.breadcrumbs, className)}
+      items={items.map((item, i) => ({ id: i, ...item }))}
+      {...props}
+    >
+      {(item) => (
+        <Breadcrumb className={styles.breadcrumb ?? ""}>
+          {"href" in item ? (
+            <>
+              {item.href === "/" ? (
+                <Button
+                  beforeIcon={<House />}
+                  hideText
+                  href="/"
+                  size="xs"
+                  variant="outline"
+                >
+                  {item.label}
+                </Button>
+              ) : (
+                <Link className={styles.crumb ?? ""} href={item.href} invert>
+                  {item.label}
+                </Link>
+              )}
+              <CaretRight className={styles.separator} />
+            </>
+          ) : (
+            <div className={styles.current}>{item.label}</div>
+          )}
+        </Breadcrumb>
+      )}
+    </UnstyledBreadcrumbs>
+  </nav>
+);

@@ -1,0 +1,8 @@
+{
+  "account-id": "payer.testnet",
+  "network": "testnet",
+  "node-url": "https://rpc.testnet.near.org",
+  "price-config-file": "./price-config.beta.sample.yaml",
+  "price-service-endpoint": "https://hermes-beta.pyth.network",
+  "pyth-contract-address": "pyth-oracle.testnet"
+}

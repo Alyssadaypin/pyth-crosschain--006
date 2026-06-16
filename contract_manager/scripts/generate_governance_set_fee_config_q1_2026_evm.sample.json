@@ -1,0 +1,337 @@
+[
+  {
+    "chainName": "abstract",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "apechain_mainnet",
+    "exponent": 17,
+    "fee": 2
+  },
+  {
+    "chainName": "arbitrum",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "avalanche",
+    "exponent": 14,
+    "fee": 5
+  },
+  {
+    "chainName": "base",
+    "exponent": 11,
+    "fee": 15
+  },
+  {
+    "chainName": "berachain_mainnet",
+    "exponent": 15,
+    "fee": 3
+  },
+  {
+    "chainName": "bittensor_mainnet",
+    "exponent": 13,
+    "fee": 5
+  },
+  {
+    "chainName": "blast",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "boba",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "bsc",
+    "exponent": 11,
+    "fee": 125
+  },
+  {
+    "chainName": "bttc",
+    "exponent": 21,
+    "fee": 25
+  },
+  {
+    "chainName": "camp_network",
+    "exponent": 18,
+    "fee": 2
+  },
+  {
+    "chainName": "celo",
+    "exponent": 17,
+    "fee": 1
+  },
+  {
+    "chainName": "chiliz",
+    "exponent": 16,
+    "fee": 33
+  },
+  {
+    "chainName": "coredao",
+    "exponent": 16,
+    "fee": 2
+  },
+  {
+    "chainName": "cronos_zkevm_mainnet",
+    "exponent": 16,
+    "fee": 6
+  },
+  {
+    "chainName": "ethereum",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "etherlink",
+    "exponent": 16,
+    "fee": 1
+  },
+  {
+    "chainName": "eventum_mainnet",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "filecoin",
+    "exponent": 16,
+    "fee": 1
+  },
+  {
+    "chainName": "flow_mainnet",
+    "exponent": 17,
+    "fee": 1
+  },
+  {
+    "chainName": "gnosis",
+    "exponent": 16,
+    "fee": 1
+  },
+  {
+    "chainName": "gravity",
+    "exponent": 18,
+    "fee": 1
+  },
+  {
+    "chainName": "hedera",
+    "exponent": 16,
+    "fee": 1
+  },
+  {
+    "chainName": "hemi_mainnet",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "hyperevm",
+    "exponent": 14,
+    "fee": 1
+  },
+  {
+    "chainName": "injective_evm",
+    "exponent": 15,
+    "fee": 1
+  },
+  {
+    "chainName": "injective_inevm",
+    "exponent": 15,
+    "fee": 1
+  },
+  {
+    "chainName": "iota",
+    "exponent": 17,
+    "fee": 1
+  },
+  {
+    "chainName": "kaia",
+    "exponent": 17,
+    "fee": 2
+  },
+  {
+    "chainName": "kava",
+    "exponent": 16,
+    "fee": 15
+  },
+  {
+    "chainName": "kcc",
+    "exponent": 15,
+    "fee": 1
+  },
+  {
+    "chainName": "kraken_ink_mainnet",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "lightlink_phoenix",
+    "exponent": 18,
+    "fee": 1
+  },
+  {
+    "chainName": "linea",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "manta",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "mantle",
+    "exponent": 16,
+    "fee": 1
+  },
+  {
+    "chainName": "merlin",
+    "exponent": 11,
+    "fee": 1
+  },
+  {
+    "chainName": "meter",
+    "exponent": 16,
+    "fee": 4
+  },
+  {
+    "chainName": "mezo",
+    "exponent": 11,
+    "fee": 1
+  },
+  {
+    "chainName": "mode",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "monad",
+    "exponent": 15,
+    "fee": 5
+  },
+  {
+    "chainName": "morph",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "neon",
+    "exponent": 16,
+    "fee": 15
+  },
+  {
+    "chainName": "opbnb",
+    "exponent": 11,
+    "fee": 125
+  },
+  {
+    "chainName": "optimism",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "plasma",
+    "exponent": 16,
+    "fee": 5
+  },
+  {
+    "chainName": "polygon",
+    "exponent": 17,
+    "fee": 1
+  },
+  {
+    "chainName": "polygon_zkevm",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "polynomial",
+    "exponent": 11,
+    "fee": 15
+  },
+  {
+    "chainName": "ronin",
+    "exponent": 17,
+    "fee": 1
+  },
+  {
+    "chainName": "scroll",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "sei_evm_mainnet",
+    "exponent": 17,
+    "fee": 1
+  },
+  {
+    "chainName": "shimmer",
+    "exponent": 20,
+    "fee": 1
+  },
+  {
+    "chainName": "skate",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "soneium",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "story",
+    "exponent": 15,
+    "fee": 6
+  },
+  {
+    "chainName": "superseed_mainnet",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "swellchain",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "taiko_mainnet",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "unichain",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "viction",
+    "exponent": 17,
+    "fee": 1
+  },
+  {
+    "chainName": "wemix",
+    "exponent": 16,
+    "fee": 3
+  },
+  {
+    "chainName": "worldchain",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "zero_gravity",
+    "exponent": 17,
+    "fee": 2
+  },
+  {
+    "chainName": "zetachain",
+    "exponent": 17,
+    "fee": 1
+  },
+  {
+    "chainName": "zksync",
+    "exponent": 12,
+    "fee": 3
+  }
+]

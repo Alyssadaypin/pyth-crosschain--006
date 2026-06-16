@@ -1,0 +1,91 @@
+{
+  "instructions": [
+    {
+      "accounts": [
+        {
+          "isMut": false,
+          "isSigner": true,
+          "name": "signer"
+        },
+        {
+          "docs": [
+            "CHECK : The publisher will be checked against data in the pool_data"
+          ],
+          "isMut": false,
+          "isSigner": false,
+          "name": "publisher"
+        },
+        {
+          "isMut": true,
+          "isSigner": false,
+          "name": "poolData"
+        },
+        {
+          "isMut": false,
+          "isSigner": false,
+          "name": "poolConfig",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "type": "string",
+                "value": "pool_config"
+              }
+            ]
+          }
+        },
+        {
+          "isMut": false,
+          "isOptional": true,
+          "isSigner": false,
+          "name": "newStakeAccountPositionsOption"
+        },
+        {
+          "isMut": false,
+          "isOptional": true,
+          "isSigner": false,
+          "name": "currentStakeAccountPositionsOption"
+        }
+      ],
+      "args": [],
+      "name": "setPublisherStakeAccount"
+    },
+    {
+      "accounts": [
+        {
+          "isMut": false,
+          "isSigner": true,
+          "name": "signer"
+        },
+        {
+          "isMut": true,
+          "isSigner": false,
+          "name": "poolConfig",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "type": "string",
+                "value": "pool_config"
+              }
+            ]
+          }
+        },
+        {
+          "isMut": false,
+          "isSigner": false,
+          "name": "systemProgram"
+        }
+      ],
+      "args": [
+        {
+          "name": "y",
+          "type": "u64"
+        }
+      ],
+      "name": "updateY"
+    }
+  ],
+  "name": "integrity-pool",
+  "version": "1.0.0"
+}

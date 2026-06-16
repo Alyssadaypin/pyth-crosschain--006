@@ -1,0 +1,20 @@
+[package]
+name = "program-simulator"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["lib"]
+name = "program_simulator"
+
+
+[dependencies]
+solana-sdk = { workspace = true }
+solana-client = { workspace = true }
+solana-program-test = { workspace = true }
+solana-program = { workspace = true }
+solana-system-interface = { workspace = true }
+solana-compute-budget-interface = { workspace = true }
+bincode = { workspace = true }
+borsh = { workspace = true }
+anchor-lang = { workspace = true }

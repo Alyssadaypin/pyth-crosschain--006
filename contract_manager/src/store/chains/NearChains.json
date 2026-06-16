@@ -1,0 +1,18 @@
+[
+  {
+    "id": "near_testnet",
+    "mainnet": false,
+    "networkId": "testnet",
+    "rpcUrl": "https://rpc.testnet.near.org",
+    "type": "NearChain",
+    "wormholeChainName": "near"
+  },
+  {
+    "id": "near",
+    "mainnet": true,
+    "networkId": "mainnet",
+    "rpcUrl": "https://rpc.mainnet.near.org",
+    "type": "NearChain",
+    "wormholeChainName": "near"
+  }
+]

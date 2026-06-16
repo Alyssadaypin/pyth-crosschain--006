@@ -1,0 +1,65 @@
+import clsx from "clsx";
+import type { HTMLAttributes } from "react";
+import { MaxWidth } from "../MaxWidth";
+import Discord from "./discord.svg";
+import Github from "./github.svg";
+import LinkedIn from "./linkedin.svg";
+import Telegram from "./telegram.svg";
+import X from "./x.svg";
+import Youtube from "./youtube.svg";
+
+const SOCIAL_LINKS = [
+  { href: "https://x.com/PythNetwork", icon: X, name: "X" },
+  {
+    href: "https://discord.gg/invite/PythNetwork",
+    icon: Discord,
+    name: "Discord",
+  },
+  { href: "https://t.me/Pyth_Network", icon: Telegram, name: "Telegram" },
+  {
+    href: "https://www.linkedin.com/company/pyth-network",
+    icon: LinkedIn,
+    name: "LinkedIn",
+  },
+  { href: "https://github.com/pyth-network", icon: Github, name: "Github" },
+  {
+    href: "https://www.youtube.com/channel/UCjCkvPN9ohl0UDvldfn1neg",
+    icon: Youtube,
+    name: "Youtube",
+  },
+];
+
+export const Footer = ({
+  className,
+  ...props
+}: Omit<HTMLAttributes<HTMLElement>, "children">) => (
+  <>
+    <footer
+      className={clsx(
+        "sticky bottom-0 w-full bg-white dark:bg-pythpurple-900",
+        className,
+      )}
+      {...props}
+    >
+      <MaxWidth className="flex h-16 items-center justify-between text-xs font-light text-neutral-600 dark:text-neutral-400">
+        <div className="flex h-full items-center gap-4">
+          <span>© 2025 Pyth Data Association</span>
+        </div>
+        <div className="flex h-full items-center gap-6">
+          {SOCIAL_LINKS.map(({ name, icon: Icon, href }) => (
+            <a
+              className="hover:text-pythpurple-600 dark:hover:text-pythpurple-400"
+              href={href}
+              key={name}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <Icon className="h-4" />
+              <span className="sr-only">{name}</span>
+            </a>
+          ))}
+        </div>
+      </MaxWidth>
+    </footer>
+  </>
+);

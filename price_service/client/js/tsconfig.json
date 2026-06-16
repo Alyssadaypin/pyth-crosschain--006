@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "lib": ["DOM", "ESNext"],
+    "module": "preserve",
+    "moduleResolution": "bundler"
+  },
+  "exclude": ["dist", "node_modules"],
+  "extends": "@cprussin/tsconfig/base.json"
+}

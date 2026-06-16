@@ -1,0 +1,8 @@
+{
+  "account-id": "payer.near",
+  "network": "mainnet",
+  "node-url": "https://rpc.mainnet.near.org",
+  "price-config-file": "./price-config.stable.sample.yaml",
+  "price-service-endpoint": "https://hermes.pyth.network",
+  "pyth-contract-address": "pyth-oracle.near"
+}

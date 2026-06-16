@@ -1,0 +1,11 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "example-relay": {
+      "cache": false,
+      "dependsOn": ["build"],
+      "env": ["SUI_KEY"]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "incremental": false,
+    "isolatedModules": false,
+    "noEmit": false
+  },
+  "extends": "@cprussin/tsconfig/base.json"
+}

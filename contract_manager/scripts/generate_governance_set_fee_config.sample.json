@@ -1,0 +1,42 @@
+[
+  {
+    "chainName": "aurora",
+    "exponent": 12,
+    "fee": 3
+  },
+  {
+    "chainName": "avalanche",
+    "exponent": 13,
+    "fee": 25
+  },
+  {
+    "chainName": "conflux_espace",
+    "exponent": 17,
+    "fee": 1
+  },
+  {
+    "chainName": "cronos",
+    "exponent": 16,
+    "fee": 6
+  },
+  {
+    "chainName": "meter",
+    "exponent": 16,
+    "fee": 2
+  },
+  {
+    "chainName": "ronin",
+    "exponent": 15,
+    "fee": 1
+  },
+  {
+    "chainName": "sei_evm_mainnet",
+    "exponent": 16,
+    "fee": 1
+  },
+  {
+    "chainName": "shimmer",
+    "exponent": 18,
+    "fee": 1
+  }
+]

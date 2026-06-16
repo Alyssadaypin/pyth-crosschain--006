@@ -1,0 +1,173 @@
+{
+  "accounts": [
+    {
+      "discriminator": [5, 87, 155, 44, 121, 90, 35, 134],
+      "name": "PublisherCaps"
+    }
+  ],
+  "address": "pytcD8uUjPxSLMsNqoVnm9dXQw9tKJJf3CQnGwa8oL7",
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidWormholeMessage"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidMerkleProof"
+    },
+    {
+      "code": 6002,
+      "name": "CantMutateVerifiedPublisherCaps"
+    },
+    {
+      "code": 6003,
+      "name": "DataOverflow"
+    },
+    {
+      "code": 6004,
+      "name": "WrongVaaOwner"
+    },
+    {
+      "code": 6005,
+      "name": "WrongWriteAuthority"
+    },
+    {
+      "code": 6006,
+      "name": "WrongEmitterAddress"
+    },
+    {
+      "code": 6007,
+      "name": "WrongEmitterChain"
+    },
+    {
+      "code": 6008,
+      "name": "WrongDiscriminator"
+    }
+  ],
+  "instructions": [
+    {
+      "accounts": [
+        {
+          "name": "write_authority",
+          "relations": ["publisher_caps"],
+          "signer": true
+        },
+        {
+          "name": "publisher_caps",
+          "writable": true
+        }
+      ],
+      "args": [],
+      "discriminator": [36, 234, 184, 214, 76, 203, 153, 144],
+      "name": "close_publisher_caps"
+    },
+    {
+      "accounts": [
+        {
+          "name": "signer",
+          "signer": true
+        },
+        {
+          "name": "publisher_caps",
+          "writable": true
+        }
+      ],
+      "args": [],
+      "discriminator": [193, 208, 32, 97, 144, 247, 246, 168],
+      "name": "init_publisher_caps"
+    },
+    {
+      "accounts": [
+        {
+          "name": "signer",
+          "signer": true
+        },
+        {
+          "name": "publisher_caps",
+          "writable": true
+        },
+        {
+          "docs": ["which is the recommended way"],
+          "name": "encoded_vaa"
+        }
+      ],
+      "args": [
+        {
+          "name": "proof",
+          "type": {
+            "vec": {
+              "array": ["u8", 20]
+            }
+          }
+        }
+      ],
+      "discriminator": [13, 139, 213, 135, 4, 154, 93, 138],
+      "name": "verify_publisher_caps"
+    },
+    {
+      "accounts": [
+        {
+          "name": "write_authority",
+          "relations": ["publisher_caps"],
+          "signer": true
+        },
+        {
+          "name": "publisher_caps",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "index",
+          "type": "u32"
+        },
+        {
+          "name": "data",
+          "type": "bytes"
+        }
+      ],
+      "discriminator": [142, 26, 237, 82, 9, 200, 27, 97],
+      "name": "write_publisher_caps"
+    }
+  ],
+  "metadata": {
+    "description": "Created with Anchor",
+    "name": "publisher_caps",
+    "spec": "0.1.0",
+    "version": "1.0.0"
+  },
+  "types": [
+    {
+      "name": "PublisherCaps",
+      "repr": {
+        "kind": "c"
+      },
+      "serialization": "bytemuck",
+      "type": {
+        "fields": [
+          {
+            "name": "write_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "is_verified",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": ["u8", 4]
+            }
+          },
+          {
+            "name": "publisher_caps_message_buffer",
+            "type": {
+              "array": ["u8", 40971]
+            }
+          }
+        ],
+        "kind": "struct"
+      }
+    }
+  ]
+}

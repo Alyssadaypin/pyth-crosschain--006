@@ -1,0 +1,275 @@
+import { XCircle } from "@phosphor-icons/react/dist/ssr/XCircle";
+import { useMediaQuery } from "@react-hookz/web";
+import clsx from "clsx";
+import { animate, useMotionValue, useMotionValueEvent } from "motion/react";
+import type { ComponentProps, ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useIsSSR } from "react-aria";
+import { Heading } from "react-aria-components";
+import { Button } from "../Button/index.jsx";
+import type { ModalDialogProps } from "../ModalDialog/index.jsx";
+import {
+  createModalDialogContext,
+  ModalDialog,
+} from "../ModalDialog/index.jsx";
+import styles from "./index.module.scss";
+
+const CLOSE_DURATION_IN_S = 0.15;
+
+type OwnProps = {
+  fill?: boolean | undefined;
+  title: ReactNode;
+  closeHref?: string | undefined;
+  footer?: ReactNode | undefined;
+  headingExtra?: ReactNode | undefined;
+  headingAfter?: ReactNode | undefined;
+  headingClassName?: string | undefined;
+  bodyClassName?: string | undefined;
+  footerClassName?: string | undefined;
+  hideHeading?: boolean | undefined;
+  setMainContentOffset: (value: number) => void;
+  contents: ReactNode | undefined;
+  variant?: "default" | "dialog" | undefined;
+};
+
+type Props = Omit<
+  ComponentProps<typeof ModalDialog>,
+  | keyof OwnProps
+  | "overlayVariants"
+  | "overlayClassName"
+  | "variants"
+  | "children"
+> &
+  OwnProps;
+
+const Drawer = ({
+  className,
+  title,
+  closeHref,
+  contents,
+  fill,
+  footer,
+  headingClassName,
+  bodyClassName,
+  footerClassName,
+  headingExtra,
+  headingAfter,
+  hideHeading,
+  setMainContentOffset,
+  variant = "default",
+  ...props
+}: Props) => {
+  const [isHandlePressed, setIsHandlePressed] = useState(false);
+  const { isDragging, props: animationProps } = useAnimationProps(
+    variant,
+    setMainContentOffset,
+  );
+  const isLarge = useIsLarge();
+
+  const wasPreviouslyLarge = useRef<boolean | undefined>(undefined);
+  useEffect(() => {
+    if (isLarge !== undefined) {
+      if (wasPreviouslyLarge.current === undefined) {
+        wasPreviouslyLarge.current = isLarge;
+      } else if (isLarge !== wasPreviouslyLarge.current) {
+        wasPreviouslyLarge.current = isLarge;
+        setMainContentOffset(isLarge ? 0 : 100);
+      }
+    }
+  }, [isLarge, setMainContentOffset]);
+
+  return (
+    <ModalDialog
+      className={clsx(styles.drawer, className)}
+      data-fill={fill ? "" : undefined}
+      data-has-footer={footer === undefined ? undefined : ""}
+      data-hide-heading={hideHeading ? "" : undefined}
+      data-variant={variant}
+      key={`modal-dialog-${isLarge ? "large" : "small"}`}
+      overlayClassName={styles.modalOverlay ?? ""}
+      overlayVariants={{
+        hidden: { backgroundColor: "#00000000" },
+        unmounted: { backgroundColor: "#00000000" },
+        visible: { backgroundColor: "#00000080" },
+      }}
+      {...animationProps}
+      {...props}
+    >
+      <div
+        className={styles.handle}
+        data-is-pressed={isHandlePressed || isDragging ? "" : undefined}
+        onPointerDown={() => {
+          setIsHandlePressed(true);
+        }}
+        onPointerUp={() => {
+          setIsHandlePressed(false);
+        }}
+      />
+      <div className={clsx(styles.heading, headingClassName)}>
+        <div className={styles.headingTop}>
+          <Heading className={styles.title} slot="title">
+            {title}
+          </Heading>
+          <div className={styles.headingEnd}>
+            {headingExtra}
+            <Button
+              beforeIcon={<XCircle weight="fill" />}
+              className={styles.closeButton ?? ""}
+              hideText
+              rounded
+              size="sm"
+              slot="close"
+              variant="ghost"
+              {...(closeHref && { href: closeHref })}
+            >
+              Close
+            </Button>
+          </div>
+        </div>
+        {headingAfter}
+      </div>
+      <div className={clsx(styles.body, bodyClassName)}>{contents}</div>
+      {footer && (
+        <div className={clsx(styles.footer, footerClassName)}>{footer}</div>
+      )}
+    </ModalDialog>
+  );
+};
+
+const useAnimationProps = (
+  variant: Props["variant"],
+  setMainContentOffset: (value: number) => void,
+): {
+  isDragging: boolean;
+  props: Partial<ComponentProps<typeof ModalDialog>>;
+} => {
+  const modalRef = useRef<null | HTMLDivElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const y = useMotionValue("100%");
+
+  useMotionValueEvent(y, "change", (y) => {
+    if (typeof y === "string") {
+      setMainContentOffset(100 - Number.parseInt(y.replace(/%$/, ""), 10));
+    } else if (modalRef.current) {
+      setMainContentOffset(100 - (100 * y) / modalRef.current.offsetHeight);
+    }
+  });
+  const isLarge = useIsLarge();
+
+  const commonProps = {
+    ref: modalRef,
+  };
+
+  return isLarge
+    ? {
+        isDragging: false,
+        props: {
+          ...commonProps,
+          variants:
+            variant === "dialog"
+              ? {
+                  hidden: {
+                    transition: {
+                      duration: CLOSE_DURATION_IN_S,
+                      ease: "linear",
+                    },
+                    y: "calc(-100% - 8rem)",
+                  },
+                  unmounted: {
+                    y: "calc(-100% - 8rem)",
+                  },
+                  visible: {
+                    transition: { bounce: 0.35, duration: 0.8, type: "spring" },
+                    y: 0,
+                  },
+                }
+              : {
+                  hidden: {
+                    transition: {
+                      duration: CLOSE_DURATION_IN_S,
+                      ease: "linear",
+                    },
+                    x: "calc(100% + 1rem)",
+                  },
+                  unmounted: {
+                    x: "calc(100% + 1rem)",
+                  },
+                  visible: {
+                    transition: { bounce: 0.35, duration: 1, type: "spring" },
+                    x: 0,
+                  },
+                },
+        },
+      }
+    : {
+        isDragging,
+        props: {
+          ...commonProps,
+          drag: "y",
+          dragConstraints: { top: 0 },
+          dragElastic: false,
+          dragPropagation: true,
+          onDragEnd: (e, { velocity }, { state }) => {
+            setIsDragging(false);
+            if (e.type !== "pointercancel" && velocity.y > 10) {
+              state.close();
+            } else {
+              animate(y, "0", {
+                bounceDamping: 40,
+                bounceStiffness: 300,
+                max: 0,
+                min: 0,
+                timeConstant: 300,
+                type: "inertia",
+              });
+            }
+          },
+          onDragStart: () => {
+            setIsDragging(true);
+          },
+          style: { y },
+          variants: {
+            hidden: {
+              transition: { duration: CLOSE_DURATION_IN_S, ease: "linear" },
+              y: "100%",
+            },
+            unmounted: {
+              y: "100%",
+            },
+            visible: {
+              transition: {
+                duration: 0.5,
+                ease: [0.32, 0.72, 0, 1],
+              },
+              y: 0,
+            },
+          },
+        },
+      };
+};
+
+const useIsLarge = () => {
+  const isSSR = useIsSSR();
+  const breakpoint = useMemo(
+    () =>
+      isSSR
+        ? ""
+        : getComputedStyle(
+            globalThis.document.documentElement,
+          ).getPropertyValue("--breakpoint-sm"),
+    [isSSR],
+  );
+  return useMediaQuery(`(min-width: ${breakpoint})`);
+};
+
+const { Provider, useValue } = createModalDialogContext<
+  Props,
+  Pick<Props, "setMainContentOffset">
+>(Drawer);
+
+export const DrawerProvider = Provider;
+export const useDrawer = useValue;
+export type OpenDrawerArgs = ModalDialogProps<
+  Props,
+  Pick<Props, "setMainContentOffset">
+>;

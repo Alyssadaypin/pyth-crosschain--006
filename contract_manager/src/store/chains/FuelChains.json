@@ -1,0 +1,16 @@
+[
+  {
+    "gqlUrl": "https://testnet.fuel.network/v1/graphql",
+    "id": "fuel_testnet",
+    "mainnet": false,
+    "type": "FuelChain",
+    "wormholeChainName": "fuel_testnet"
+  },
+  {
+    "gqlUrl": "https://mainnet.fuel.network/v1/graphql",
+    "id": "fuel_mainnet",
+    "mainnet": true,
+    "type": "FuelChain",
+    "wormholeChainName": "fuel_mainnet"
+  }
+]

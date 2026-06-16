@@ -1,0 +1,29 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { ThemeV2 } from "../../theme";
+import { Text } from "./Text";
+import { textColorTokens } from "./Text.styles";
+
+const meta = {
+  args: {
+    children: "Sample text",
+    italic: false,
+  },
+  argTypes: {
+    bold: {
+      control: { type: "select" },
+      options: Object.keys(ThemeV2.tokens.fontWeights),
+    },
+    color: {
+      control: { type: "select" },
+      options: textColorTokens,
+    },
+    render: { control: false },
+  },
+  component: Text,
+  title: "V2/Text",
+} satisfies Meta<typeof Text>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};

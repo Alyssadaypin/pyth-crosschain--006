@@ -1,0 +1,11 @@
+{
+  "exclude": ["node_modules"],
+  "extends": "@cprussin/tsconfig/nextjs.json",
+  "include": [
+    "next-env.d.ts",
+    "svg.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts"
+  ]
+}

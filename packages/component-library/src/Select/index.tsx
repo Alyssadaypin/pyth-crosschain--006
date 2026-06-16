@@ -1,0 +1,249 @@
+"use client";
+
+import { Check } from "@phosphor-icons/react/dist/ssr/Check";
+import clsx from "clsx";
+import type { ComponentProps, ReactNode } from "react";
+import type { Button as BaseButton, PopoverProps } from "react-aria-components";
+import {
+  Select as BaseSelect,
+  Collection,
+  Header,
+  Label,
+  Popover,
+  SelectValue,
+} from "react-aria-components";
+import type { Props as ButtonProps } from "../Button/index.jsx";
+import { Button } from "../Button/index.jsx";
+import { DropdownCaretDown } from "../DropdownCaretDown/index.jsx";
+import { Spinner } from "../Spinner/index.jsx";
+import {
+  ListBox,
+  ListBoxItem,
+  ListBoxSection,
+} from "../unstyled/ListBox/index.jsx";
+import styles from "./index.module.scss";
+
+export type Props<T extends { id: string | number }> = Omit<
+  ComponentProps<typeof BaseSelect>,
+  "defaultSelectedKey" | "selectedKey" | "onSelectionChange"
+> &
+  Pick<
+    ButtonProps<typeof BaseButton>,
+    "variant" | "size" | "rounded" | "hideText" | "isPending"
+  > &
+  Pick<PopoverProps, "placement"> & {
+    /**
+     * if provided, customizes the label used
+     * for each dropdown option in the dropdown
+     * list popover
+     */
+    show?: ((value: T) => ReactNode) | undefined;
+
+    /**
+     * if provided, customizes the chosen value
+     * displayed in the dropdown button trigger
+     */
+    textValue?: ((value: T) => string) | undefined;
+    icon?: ComponentProps<typeof Button>["beforeIcon"];
+    label: ReactNode;
+    hideLabel?: boolean | undefined;
+    buttonLabel?: ReactNode;
+    defaultButtonLabel?: ReactNode;
+  } & (
+    | {
+        defaultSelectedKey?: T["id"] | undefined;
+      }
+    | {
+        selectedKey: T["id"];
+        onSelectionChange: (newValue: T["id"]) => void;
+      }
+  ) &
+  (
+    | {
+        options: readonly T[];
+      }
+    | {
+        hideGroupLabel?: boolean | undefined;
+        optionGroups: {
+          name: string;
+          options: readonly T[];
+          hideLabel?: boolean | undefined;
+        }[];
+      }
+  );
+
+export const Select = <T extends { id: string | number }>({
+  className,
+  show,
+  textValue,
+  variant,
+  size,
+  rounded,
+  hideText,
+  icon,
+  label,
+  hideLabel,
+  placement,
+  isPending,
+  buttonLabel,
+  defaultButtonLabel,
+  ...props
+}: Props<T>) => (
+  // @ts-expect-error react-aria coerces everything to Key for some reason...
+  <BaseSelect
+    className={clsx(styles.select, className)}
+    data-label-hidden={hideLabel ? "" : undefined}
+    {...("selectedKey" in props && { selectedKey: props.selectedKey })}
+    {...props}
+  >
+    <Label className={styles.label}>{label}</Label>
+    <Button
+      afterIcon={
+        isPending ? (
+          <Spinner
+            className={styles.spinner ?? ""}
+            isIndeterminate
+            label="Loading..."
+          />
+        ) : (
+          <DropdownCaretDown className={styles.caret} />
+        )
+      }
+      beforeIcon={icon}
+      className={styles.trigger ?? ""}
+      hideText={hideText}
+      isPending={isPending === true}
+      rounded={rounded}
+      size={size}
+      variant={variant}
+    >
+      <ButtonLabel
+        buttonLabel={buttonLabel}
+        defaultButtonLabel={defaultButtonLabel}
+        show={show}
+      />
+    </Button>
+    <Popover
+      {...(placement && { placement })}
+      {...("optionGroups" in props && {
+        "data-group-label-hidden": props.hideGroupLabel ? "" : undefined,
+        "data-grouped": "",
+      })}
+      className={styles.popover ?? ""}
+    >
+      <span className={styles.title}>{label}</span>
+      {"options" in props ? (
+        <ListBox className={styles.listbox ?? ""} items={props.options}>
+          {(item) => (
+            <Item show={show} textValue={textValue}>
+              {item}
+            </Item>
+          )}
+        </ListBox>
+      ) : (
+        <ListBox className={styles.listbox ?? ""} items={props.optionGroups}>
+          {({ name, options, hideLabel }) => (
+            <ListBoxSection
+              className={styles.section ?? ""}
+              data-label-hidden={hideLabel ? "" : undefined}
+              id={name}
+            >
+              <Header className={styles.groupLabel ?? ""}>{name}</Header>
+              <Collection items={options}>
+                {(item) => (
+                  <Item show={show} textValue={textValue}>
+                    {item}
+                  </Item>
+                )}
+              </Collection>
+            </ListBoxSection>
+          )}
+        </ListBox>
+      )}
+    </Popover>
+  </BaseSelect>
+);
+
+type ItemProps<T> = {
+  children: T;
+  show: ((value: T) => ReactNode) | undefined;
+  textValue: ((value: T) => string) | undefined;
+};
+
+const Item = <T extends { id: string | number }>({
+  children,
+  show,
+  textValue,
+}: ItemProps<T>) => (
+  <ListBoxItem
+    className={styles.listboxItem ?? ""}
+    id={typeof children === "object" ? children.id : children}
+    textValue={getTextValue({ children, show, textValue })}
+  >
+    <span>{show?.(children) ?? children.id}</span>
+    <Check className={styles.check} weight="bold" />
+  </ListBoxItem>
+);
+
+const getTextValue = <T extends { id: string | number }>({
+  children,
+  show,
+  textValue,
+}: ItemProps<T>) => {
+  if (textValue !== undefined) {
+    return textValue(children);
+  } else if (show === undefined) {
+    return children.id.toString();
+  } else {
+    const result = show(children);
+    return typeof result === "string" ? result : children.id.toString();
+  }
+};
+
+type ButtonLabelProps<T extends { id: string | number }> = Pick<
+  Props<T>,
+  "buttonLabel" | "defaultButtonLabel" | "show"
+>;
+
+const ButtonLabel = <T extends { id: string | number }>({
+  buttonLabel,
+  defaultButtonLabel,
+  show,
+}: ButtonLabelProps<T>) => {
+  if (buttonLabel !== undefined && buttonLabel !== "") {
+    return buttonLabel;
+  } else if (defaultButtonLabel !== undefined && defaultButtonLabel !== "") {
+    return (
+      <SelectValue<T>>
+        {(props) =>
+          props.selectedText === null ? (
+            defaultButtonLabel
+          ) : (
+            <SelectedValueLabel show={show} {...props} />
+          )
+        }
+      </SelectValue>
+    );
+  } else {
+    return (
+      <SelectValue<T>>
+        {(props) => <SelectedValueLabel show={show} {...props} />}
+      </SelectValue>
+    );
+  }
+};
+
+type SelectedValueLabelProps<T extends { id: string | number }> = Pick<
+  Props<T>,
+  "show"
+> & {
+  selectedItem: T | null;
+  selectedText: string | null;
+};
+
+const SelectedValueLabel = <T extends { id: string | number }>({
+  show,
+  selectedItem,
+  selectedText,
+}: SelectedValueLabelProps<T>) =>
+  selectedItem ? (show?.(selectedItem) ?? selectedItem.id) : selectedText;

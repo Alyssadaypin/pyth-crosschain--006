@@ -1,0 +1,235 @@
+"use client";
+
+import clsx from "clsx";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import type {
+  ColumnProps,
+  RowProps,
+  TableBodyProps,
+} from "react-aria-components";
+import { Button } from "../Button/index.jsx";
+import { Skeleton } from "../Skeleton/index.jsx";
+import {
+  Cell,
+  Column,
+  Row,
+  TableBody,
+  TableHeader,
+  Table as UnstyledTable,
+} from "../unstyled/Table/index.jsx";
+import styles from "./index.module.scss";
+
+export type { SortDescriptor } from "../unstyled/Table/index.jsx";
+
+type TableProps<T extends string> = ComponentProps<typeof UnstyledTable> & {
+  className?: string | undefined;
+  headerCellClassName?: string | undefined;
+  stickyHeader?: "top" | "appHeader" | undefined;
+  fill?: boolean | undefined;
+  rounded?: boolean | undefined;
+  label: string;
+  columns: ColumnConfig<T>[];
+  isLoading?: boolean | undefined;
+  isUpdating?: boolean | undefined;
+  dependencies?: TableBodyProps<T>["dependencies"] | undefined;
+} & (
+    | { isLoading: true; rows?: RowConfig<T>[] | undefined }
+    | { isLoading?: false | undefined; rows: RowConfig<T>[] }
+  ) &
+  (
+    | { hideHeadersInEmptyState?: undefined }
+    | ({ hideHeadersInEmptyState?: boolean } & (
+        | { emptyState: ReactNode }
+        | {
+            renderEmptyState: NonNullable<
+              TableBodyProps<T>["renderEmptyState"]
+            >;
+          }
+      ))
+  );
+
+export type ColumnConfig<T extends string> = Omit<ColumnProps, "children"> & {
+  name: ReactNode;
+  id: T;
+  fill?: boolean | undefined;
+  sticky?: boolean | undefined;
+  alignment?: Alignment | undefined;
+  width?: number | undefined;
+} & (
+    | { loadingSkeleton?: ReactNode }
+    | { loadingSkeletonWidth?: number | undefined }
+  );
+
+type Alignment = "left" | "center" | "right" | undefined;
+
+export type RowConfig<T extends string> = Omit<
+  RowProps<T>,
+  "columns" | "children" | "value"
+> & {
+  id: string | number;
+  data: Record<T, ReactNode>;
+};
+
+export const Table = <T extends string>({
+  className,
+  fill,
+  rounded,
+  label,
+  rows,
+  columns,
+  isLoading,
+  isUpdating,
+  dependencies,
+  headerCellClassName,
+  stickyHeader,
+  ...props
+}: TableProps<T>) => (
+  <div
+    className={clsx(styles.tableContainer, className)}
+    data-fill={fill ? "" : undefined}
+    data-rounded={rounded ? "" : undefined}
+  >
+    {isUpdating && (
+      <div className={styles.loaderWrapper}>
+        <div className={styles.loader} />
+      </div>
+    )}
+    {props.hideHeadersInEmptyState === true && rows?.length === 0 ? (
+      <>
+        {"renderEmptyState" in props
+          ? props.renderEmptyState({ isDropTarget: false, isEmpty: true })
+          : props.emptyState}
+      </>
+    ) : (
+      <UnstyledTable
+        aria-label={label}
+        className={styles.table ?? ""}
+        {...props}
+      >
+        <TableHeader className={styles.tableHeader ?? ""} columns={columns}>
+          {(columnConfig: ColumnConfig<T>) => (
+            <Column
+              data-sticky-header={stickyHeader}
+              {...columnConfig}
+              {...cellProps(columnConfig, headerCellClassName)}
+            >
+              {({ allowsSorting, sortDirection, ...column }) => (
+                <>
+                  <div className={styles.name}>{columnConfig.name}</div>
+                  {allowsSorting && (
+                    <Button
+                      beforeIcon={
+                        <svg
+                          fill="currentColor"
+                          viewBox="0 0 16 16"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            className={styles.ascending}
+                            d="m10.677 6.073-2.5-2.5a.25.25 0 0 0-.354 0l-2.5 2.5A.25.25 0 0 0 5.5 6.5h5a.25.25 0 0 0 .177-.427Z"
+                          />
+                          <path
+                            className={styles.descending}
+                            d="m10.677 9.927-2.5 2.5a.25.25 0 0 1-.354 0l-2.5-2.5A.25.25 0 0 1 5.5 9.5h5a.25.25 0 0 1 .177.427Z"
+                          />
+                        </svg>
+                      }
+                      className={styles.sortButton ?? ""}
+                      hideText
+                      onPress={() => {
+                        column.sort(
+                          sortDirection === "ascending"
+                            ? "descending"
+                            : "ascending",
+                        );
+                      }}
+                      size="xs"
+                      variant="ghost"
+                    >
+                      Sort
+                    </Button>
+                  )}
+                  <div className={styles.divider} />
+                </>
+              )}
+            </Column>
+          )}
+        </TableHeader>
+        <TableBody
+          className={styles.tableBody ?? ""}
+          items={isLoading ? [] : rows}
+          {...(dependencies !== undefined && { dependencies })}
+          {...(!props.hideHeadersInEmptyState &&
+            ("renderEmptyState" in props || "emptyState" in props) && {
+              renderEmptyState:
+                "renderEmptyState" in props
+                  ? props.renderEmptyState
+                  : () => props.emptyState,
+            })}
+        >
+          {isLoading ? (
+            <Row
+              className={styles.row ?? ""}
+              columns={columns}
+              id="loading"
+              key="loading"
+            >
+              {(column: ColumnConfig<T>) => (
+                <Cell {...cellProps(column)}>
+                  {"loadingSkeleton" in column ? (
+                    column.loadingSkeleton
+                  ) : (
+                    <Skeleton
+                      width={
+                        "loadingSkeletonWidth" in column
+                          ? column.loadingSkeletonWidth
+                          : column.width
+                      }
+                    />
+                  )}
+                </Cell>
+              )}
+            </Row>
+          ) : (
+            ({ className: rowClassName, data, ...row }: RowConfig<T>) => (
+              <Row
+                className={clsx(styles.row, rowClassName)}
+                columns={columns}
+                data-has-action={row.onAction === undefined ? undefined : ""}
+                {...row}
+              >
+                {(column: ColumnConfig<T>) => (
+                  <Cell {...cellProps(column)}>{data[column.id]}</Cell>
+                )}
+              </Row>
+            )
+          )}
+        </TableBody>
+      </UnstyledTable>
+    )}
+  </div>
+);
+
+const cellProps = <T extends string>(
+  {
+    className,
+    alignment,
+    width,
+    fill,
+    sticky,
+  }: Pick<
+    ColumnConfig<T>,
+    "alignment" | "width" | "fill" | "sticky" | "className"
+  >,
+  extraClassName?: string,
+  extraStyle?: CSSProperties,
+) => ({
+  className: clsx(styles.cell, extraClassName, className),
+  "data-alignment": alignment ?? "left",
+  "data-fill": fill ? "" : undefined,
+  "data-sticky": sticky ? "" : undefined,
+  style: {
+    ...extraStyle,
+    ...(width && ({ "--width": width } as CSSProperties)),
+  },
+});
